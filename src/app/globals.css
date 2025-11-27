@@ -1,26 +1,44 @@
+/* app/globals.css (Updated) */
+
+/* ... all previous @import and @tailwind rules ... */
 @import "tailwindcss";
 
+
+
+/* Define CSS variables with default (dark mode) values */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #3b82f6;
+  --color-text-body: #e2e8f0;
+  --color-background-body: #111827; /* Dark background default (gray-900) */
+  --color-background-card: #ffffff1a;
+  --color-background-navbar: #ffffff1a;
+  --color-shadow: rgba(0, 0, 0, 0.5);
+  --font-heading: ui-sans-serif, system-ui, sans-serif;
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --font-title: ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Light Mode Overrides */
+.light {
+  --color-primary: #1d4ed8; 
+  --color-text-body: #1f2937;
+  --color-background-body: #ffffff; /* White background for light mode */
+  --color-background-card: #f3f4f6; 
+  --color-background-navbar: #ffffffcc; 
+  --color-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* ... rest of the theme-color specific overrides ... */
+
+/* Use @theme directive to make these available as Tailwind utility classes */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --color-primary: var(--color-primary);
+  --color-text-body: var(--color-text-body);
+  --color-background-body: var(--color-background-body); /* Add this variable to theme */
+  --color-background-card: var(--color-background-card);
+  --color-background-navbar: var(--color-background-navbar);
+  --color-shadow: var(--color-shadow);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-title: var(--font-title);
 }

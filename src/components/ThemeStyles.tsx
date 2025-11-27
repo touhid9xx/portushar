@@ -1,15 +1,15 @@
-// components/ThemeStyles.tsx (Updated)
+// components/ThemeStyles.tsx
 "use client";
 
 export default function ThemeStyles() {
   return (
     <style jsx global>{`
-      /* Apply dynamic background color to the body element */
+      /* Apply dynamic background color to the body element using the CSS variable */
       body {
         background-color: var(--color-background-body);
-        transition: background-color 0.3s ease; /* Smooth transition for background */
+        transition: background-color 0.3s ease; /* Smooth transition */
       }
-      /* Ensures text uses the defined CSS variables */
+      /* ... rest of the styles from previous instructions ... */
       .text-primary {
         color: var(--color-primary);
         text-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary),
@@ -32,7 +32,6 @@ export default function ThemeStyles() {
       .font-body {
         font-family: var(--font-body);
       }
-      /* Apply background color and shadow using the new variables */
       .card-bg {
         background-color: var(--color-background-card);
         box-shadow: 0 4px 6px var(--color-shadow);

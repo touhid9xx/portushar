@@ -1,4 +1,4 @@
-// app/ThemeWrapper.tsx (Updated)
+// app/ThemeWrapper.tsx
 "use client";
 
 import { useEffect } from "react";
@@ -14,7 +14,8 @@ export default function ThemeWrapper({
   const themeMode = useSelector((state: RootState) => state.theme.mode);
 
   useEffect(() => {
-    // Apply the theme color and mode classes. Removed bg-gray-900.
+    // This hook runs client-side and updates the body class *after* initial render.
+    // The CSS rules in ThemeStyles will pick up these classes.
     document.body.className = `theme-${themeColor} ${themeMode} min-h-screen`;
   }, [themeColor, themeMode]);
 
